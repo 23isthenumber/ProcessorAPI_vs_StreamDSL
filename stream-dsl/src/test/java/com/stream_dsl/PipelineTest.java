@@ -91,5 +91,17 @@ class PipelineTopologyTest {
 
         // Verify that the sliding window successfully recorded the accumulation and rolling expiration
         assertEquals(?, outputRecords.size());
+
+
+
+
+
+
+
+        var counts = outputTopic.readKeyValuesToList().stream()
+                .map(kv -> kv.value)
+                .toList();
+
+        System.out.println("Emitted counts: " + counts);
     }
 }
