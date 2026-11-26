@@ -87,5 +87,13 @@ class PipelineTopologyTest {
 
         // Verify that session window results were successfully emitted
         assertEquals(?, outputRecords.size());
+
+
+
+        var counts = outputTopic.readKeyValuesToList().stream()
+                .map(kv -> kv.value)
+                .toList();
+
+        System.out.println("Emitted counts: " + counts);
     }
 }

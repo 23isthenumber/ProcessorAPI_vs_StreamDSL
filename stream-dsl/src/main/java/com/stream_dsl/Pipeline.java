@@ -44,6 +44,7 @@ public class Pipeline {
                             .groupByKey(Grouped.with(Serdes.String(), SerdesUtil.JoinedDataSerde.apply(streamConfig)))
                             // Session Window with a 5-second inactivity gap
                             .windowedBy(SessionWindows.ofInactivityGapWithNoGrace(Duration.ofSeconds(5)))
+                            .emitStrategy(EmitStrategy.onWindowClose())
                             .count(Materialized.with(Serdes.String(), Serdes.Long()))
                             .toStream()
                             // Map Windowed<String> key to a readable string format showing session start time
