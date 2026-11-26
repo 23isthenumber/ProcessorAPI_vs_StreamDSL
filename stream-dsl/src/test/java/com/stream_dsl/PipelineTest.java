@@ -79,11 +79,11 @@ class PipelineTopologyTest {
 
         // Advance stream-time past 7000ms by sending a flush event at 8000ms
         // This forces both overlapping windows to close and emit their results.
-        mainDataInput.pipeInput(referenceKey, new MainData("eventFlush", referenceKey), 8000L);
+        mainDataInput.pipeInput(referenceKey, new MainData("eventFlush", referenceKey), 4000L);
 
         // THEN: Read all emitted records from the output topic
         var outputRecords = outputTopic.readKeyValuesToList();
-
+        outputRecords.forEach(v -> System.out.println("emit "+ v));
         boolean foundWindowZero = false;
         boolean foundWindowTwoThousand = false;
 
